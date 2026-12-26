@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "source": "North Window Observatory",
+  "uid": "sky-28@ora.example",
+  "title": "Winter sky livestream",
+  "revision": 2,
+  "status": "confirmed",
+  "startsAt": "2026-12-28T16:30:00-08:00",
+  "zone": "America/Los_Angeles",
+  "durationMinutes": 45
+}

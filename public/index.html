@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f8">
+<title>Ora · Schedule watch</title>
+<link rel="icon" href="index.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+<defs>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 6-7 11-7 11S5 16 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M7 3v4m10-4v4M4 10h16m-12 5h3m2 0h3"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M3 9V5q0-2 2-2h4m6 0h4q2 0 2 2v4m0 6v4q0 2-2 2h-4m-6 0H5q-2 0-2-2v-4"/><path d="m7 12 3 3 7-7"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1 0 7m-1-12v6h6"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><path d="M18 3v5m-2.5-2.5h5"/></symbol>
+<symbol id="files" viewBox="0 0 24 24"><path d="M3 8V6q0-2 2-2h4l3 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2Zm1 3h16"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q.2 7 8 11 7.8-4 8-11V5Z"/><path d="m8.7 11 2.5 2.5 4.3-4.3"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="detail" viewBox="0 0 24 24"><path d="m4 7 6 5-6 5m10 0h6"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c5-3 9 3 14 0v10c-5 3-9-3-14 0"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor"/></symbol>
+</defs></svg>
+<header>
+<div class="bar wrap">
+<div class="brand"><img alt="" width="36" height="36" src="index.svg">Ora</div>
+<span class="product" data-t="product">Schedule watch</span>
+<div class="controls">
+<label class="location"><svg class="ico"><use href="#pin"/></svg><span id="place">Pristina</span><svg class="ico small"><use href="#down"/></svg>
+<select id="zone" aria-label="Time zone">
+<option value="Europe/Belgrade">Pristina</option><option value="Europe/Tirane">Tirana</option>
+<option value="Europe/London">London</option><option value="America/New_York">New York</option>
+<option value="America/Los_Angeles">Los Angeles</option><option value="Asia/Kolkata">Kolkata</option>
+<option value="Asia/Tokyo">Tokyo</option><option value="Australia/Sydney">Sydney</option><option value="UTC">UTC</option>
+</select></label>
+<div id="languages" class="seg"><button id="en">EN</button><button id="sq">SQ</button></div>
+</div>
+</div>
+</header>
+<main class="wrap">
+<noscript>Ora needs JavaScript. Open the offline demo with scripting enabled.</noscript>
+<div class="intro">
+<div><div class="mode"><span id="modeDot"></span><span id="mode">Example · Local check</span></div>
+<h1 id="headline" aria-live="polite">Checking the schedule…</h1></div>
+<div id="scenarios" class="seg">
+<button data-demo="original" data-t="original">On time</button>
+<button data-demo="moved" data-t="moved">Rescheduled</button>
+<button data-demo="cancelled" data-t="cancelled">Cancelled</button>
+</div>
+<button id="reset" class="soft" hidden><svg class="ico"><use href="#refresh"/></svg><span data-t="reset">Back to example</span></button>
+</div>
+<div id="error" role="alert" hidden></div>
+<div class="grid" id="board" hidden>
+<section class="event card">
+<div class="hero">
+<svg viewBox="0 0 720 204" preserveAspectRatio="xMidYMid slice" class="scenery" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0.85" y2="1"><stop stop-color="#151939"/><stop offset=".48" stop-color="#3b3d83"/><stop offset=".78" stop-color="#7073c1"/><stop offset="1" stop-color="#f0b8a0"/></linearGradient>
+<linearGradient id="shade"><stop stop-color="#111738" stop-opacity=".7"/><stop offset=".9" stop-color="#111738" stop-opacity="0"/></linearGradient>
+<linearGradient id="dome"><stop stop-color="#d4dfff"/><stop offset=".42" stop-color="#929ddd"/><stop offset=".43" stop-color="#6877b9"/><stop offset="1" stop-color="#3f4c88"/></linearGradient>
+<radialGradient id="haze"><stop stop-color="#8cebd4" stop-opacity=".28"/><stop offset="1" stop-color="#92e5ca" stop-opacity="0"/></radialGradient>
+<linearGradient id="ribbon" x1=".1" x2=".5" y1=".9" y2="0"><stop stop-color="#67f5c6" stop-opacity=".02"/><stop offset=".45" stop-color="#73ebd8" stop-opacity=".7"/><stop offset="1" stop-color="#6bc1eb" stop-opacity="0"/></linearGradient>
+<path id="fir" d="M-12 0h24L5-12h5l-6-9h4l-5-9h3L0-45l-6 15h3l-5 9h4l-6 9h5Z"/>
+<path id="spark" d="M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z"/>
+</defs>
+<rect width="720" height="204" fill="url(#sky)"/>
+<ellipse cx="495" cy="80" rx="230" ry="135" fill="url(#haze)"/>
+<path fill="url(#ribbon)" d="M200 100Q367 54 395 41T510 25Q548 32 602 -52L719-58Q541 74 508 64T387 79T200 100Z"/>
+<path fill="url(#ribbon)" opacity=".6" d="M363 106Q436 62 515 68S656-19 717-24L752-12Q675 36 628 64T514 79T363 106Z"/>
+<g id="stars" fill="#fff" opacity=".88"></g>
+<g fill="#ecfcff"><use href="#spark" x="399" y="32"/><use href="#spark" x="512" y="61"/><use href="#spark" x="338" y="84"/><use href="#spark" x="678" y="39"/></g>
+<path d="M651 16a21 21 0 1 0 12 36 21 21 0 0 1-12-36" fill="#fff1cd"/>
+<path fill="#646aa5" d="m0 143 98-30 77 17 108-43 63 25 55-20 72 18 46 4 54-29 40 34 78-47 29 16v116H0Z"/>
+<path fill="#b2c1e9" d="m602 126 89-54 29 16v21l-22-15-6 6-12-6-17 16-9-4-23 14zM522 113l51-28 35 30-24-12 1 7-16-13-22 13 3-6Z"/>
+<path d="m0 164 148-20 61-30 67 27 65-17 65 13 64-40 71 45 33-21 58 15 88-38v106H0Z" fill="#303b72"/>
+<path d="m406 137 64-40 42 27-28-8-13-10-16 19-2-7Z" fill="#8296cc"/>
+<path d="M0 154 66 118l112 34 73 4 95 12 71-17 48 3 57-11 111 6 87-21v76H0Z" fill="#1a244c"/>
+<g fill="#182043" id="trees"></g>
+<path d="M376 204q124-68 193-65t151 40v25Z" fill="#b3c9f7"/>
+<path d="M376 204q118-41 166-44t86 3l-24 10 116 6v25Z" fill="#536599"/>
+<g transform="translate(527 57)">
+<path d="m50 18 36-18 5 12-35 17Z" fill="#141f42" stroke="#93aeef" stroke-width="2"/>
+<path d="m83 0 4-2 7 15-5 2Z" fill="#dae6ff"/>
+<path d="M2 53a45 45 0 0 1 90 0Z" fill="url(#dome)"/>
+<path d="M47 9q25 12 24 45H59Q60 21 42 9Z" fill="#192345"/>
+<path d="M45 9Q26 15 24 52M38 10Q8 28 13 52" fill="none" stroke="#f1f3ff" stroke-opacity=".7"/>
+<ellipse cx="47" cy="52" rx="48" ry="5" fill="#293458"/>
+<path d="M4 54q38 7 86 0v37q-44 8-86 0Z" fill="url(#dome)"/>
+<path d="M5 57q49 7 83-1v9q-45 8-83 0Z" fill="#333d70"/>
+<path d="M10 61h11m6 1h11m6 1h10m6-1h10m6-1h8" stroke="#ffca83" stroke-width="4"/>
+<path d="M41 94V73h13v21" fill="#192345"/>
+<path d="M44 94V76h7v18" fill="#ffca83"/>
+</g>
+<path d="M570 151q-32 10 6 18t-63 41h61q72-23 14-39t-11-20" fill="#ffe9c9" opacity=".85"/>
+<path fill="#161d40" d="M0 150q210 5 307 21t199 33H0Zm585 54q108-34 135-45v45Z"/>
+<g fill="#141d40"><use href="#fir" transform="translate(483 188)scale(1.1)"/><use href="#fir" transform="translate(462 191)scale(1.65)"/><use href="#fir" transform="translate(643 190)scale(1.25)"/><use href="#fir" transform="translate(664 189)scale(1.55)"/><use href="#fir" transform="translate(702 193)scale(2.8)"/></g>
+<rect width="720" height="204" fill="url(#shade)"/>
+</svg>
+<div class="heroText"><div class="host" id="host"></div><h2 id="title"></h2><div class="heroSub"><svg class="ico"><use href="#time"/></svg><span id="duration"></span></div></div>
+</div>
+<div class="inside">
+<div class="times">
+<div class="timeCard old"><div class="cap"><svg class="ico"><use href="#calendar"/></svg><span data-t="saved">Your calendar</span></div><div id="oldTime" class="digits"></div><div id="oldDate" class="date"></div></div>
+<span class="arrow"><svg class="ico"><use href="#arrow"/></svg></span>
+<div class="timeCard next"><div class="cap"><svg class="ico"><use href="#time"/></svg><span data-t="latest">Latest notice</span></div><div id="newTime" class="digits"></div><div id="newDate" class="date"></div></div>
+</div>
+<div class="advice"><span class="sig"><svg class="ico"><use id="adviceIcon" href="#moon"/></svg></span><div><strong id="why"></strong><p id="tip"></p></div></div>
+<div class="actions"><button id="action" class="primary"><span id="actionTxt"></span><svg class="ico"><use href="#arrow"/></svg></button><button id="inspect" class="plain"><svg class="ico"><use href="#detail"/></svg><span data-t="details">See evidence</span></button></div>
+</div></section>
+<aside>
+<section class="audit card"><div class="checkHead"><h2 data-t="checks">Ora’s checks</h2><svg class="ico"><use href="#scan"/></svg></div>
+<ol id="checks"></ol>
+<div class="privacy"><svg class="ico"><use href="#shield"/></svg><p data-t="privacy">Your calendar stays on this device. Nothing is changed automatically.</p></div>
+</section>
+<button id="import" class="card import"><span class="files"><svg class="ico"><use href="#files"/></svg></span><span class="fileWords"><strong data-t="local">Check my files</strong><small data-t="formats">Calendar (.ics) + notice (.json)</small></span><svg class="ico"><use href="#arrow"/></svg></button>
+</aside>
+</div>
+<footer><span id="note"></span><button id="about" class="plain" data-t="how">How it works</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dlgTitle"><div class="dialogInner"><div class="dlgHeader"><h2 id="dlgTitle"></h2><button class="circle" id="closeDlg" aria-label="Close"><svg class="ico"><use href="#close"/></svg></button></div><div id="body"></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

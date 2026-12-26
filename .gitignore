@@ -1,0 +1,14 @@
+.env*
+.state/
+*.key
+*.log
+*.pem
+*.tmp
+node_modules/
+.DS_Store
+dist/
+*.ics
+!public/example.ics
+*.token
+*.env
+*.zip

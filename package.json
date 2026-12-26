@@ -1,0 +1,18 @@
+{
+  "name": "ora-schedule-agent",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "description": "Check an organizer's changing schedule against one calendar item, with a human in control.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node cli.mjs",
+    "publisher": "node publisher.mjs"
+  }
+}
