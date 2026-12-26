@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f8">
+<title>Ora · Schedule watch</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTUiIGZpbGw9IiM1NTQ1Y2YiLz48cGF0aCBkPSJNMjUgOGExNiAxNiAwIDEgMCAxNSAxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjQgMTZ2OWw3IDQiIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtMzYgMyAyLjUgNi41TDQ1IDEybC02LjUgMi41TDM2IDIxbC0yLjUtNi41TDI3IDEybDYuNS0yLjVaIiBmaWxsPSIjYzhmZmJhIi8+PC9zdmc+Cg==">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#171931;--soft:#60627a;--line:#e3e3ee;--paper:#f6f6fa;--accent:#5243c9;--pale:#f1efff;--green:#16775b;--alert:#a33743;--softgreen:#e2f6ee;--face:Inter,"Segoe UI Variable","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font:16px var(--face);font-variant-numeric:tabular-nums;line-height:1.45}
+body,h1,h2,p,ol{margin:0}
+[hidden]{display:none!important}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;font-weight:600;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:background-color .14s,color .14s,transform .14s,border-color .14s}
+button:active{transform:translateY(1px)}
+button:focus-visible,.location:focus-within,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #938af5;outline-offset:4px}
+button:disabled{cursor:default;opacity:.5}
+#symbols{position:absolute}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+.ico.small{width:15px;height:15px}
+.wrap{max-width:1150px;width:calc(100% - 108px);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,.brand,.controls,.seg,.location,.intro,.mode,.heroSub,.cap,.times,.advice,.actions,.checkHead,.privacy,.dlgHeader,footer,.row{display:flex;align-items:center}
+.bar{height:78px}
+.brand{font-size:30px;font-weight:740;letter-spacing:-1.6px;line-height:1;gap:9px}
+.product{font-size:15px;font-weight:500;margin-left:22px;padding-left:22px;border-left:1px solid #d6d6e3;color:var(--soft)}
+.controls{margin-left:auto;gap:23px}
+.location{position:relative;gap:8px;font-size:14px;font-weight:600;border-radius:7px}
+.location .ico:first-child{width:17px;color:var(--accent)}
+.location select{position:absolute;inset:0;opacity:0;width:100%}
+.seg{background:#eaeaF2;gap:2px;border-radius:12px;padding:4px}
+.seg button{font-weight:580;color:#64667c;padding:8px 15px;border-radius:9px;font-size:14px;min-height:36px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #1f21431c,0 0 0 1px #1f21430a}
+.seg button:hover{color:var(--accent)}
+#languages{background:#f2f2f7;border-radius:10px}
+#languages button{min-height:27px;padding:4px 10px;font-size:12px;letter-spacing:.45px;border-radius:7px}
+#languages button[aria-pressed=true]{color:var(--accent)}
+.intro{gap:22px;align-items:flex-end;justify-content:space-between;margin:40px 0 26px}
+.mode{font-size:12px;color:#64667a;gap:9px;font-weight:620;letter-spacing:.055em;text-transform:uppercase;margin-bottom:7px}
+#modeDot{width:8px;height:8px;border-radius:50%;background:#8477df;box-shadow:0 0 0 4px #8477df18;margin-left:3px}
+body[data-source=verified] #modeDot{background:var(--green)}
+h1{font-size:clamp(29px,3.1vw,42px);line-height:1.17;letter-spacing:-.044em;font-weight:650;text-wrap:balance}
+#scenarios{flex:none;margin-bottom:1px}
+.grid{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(310px,1fr);gap:24px}
+.card{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:0 3px 10px #24274d04,0 1px 2px #24274d03}
+.event{overflow:hidden;display:flex;flex-direction:column}
+.hero{min-height:181px;position:relative;isolation:isolate;background:#1f2646;color:white;display:flex;align-items:center}
+.scenery{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.heroText{padding:30px 32px;max-width:71%;text-shadow:0 1px 8px #07143240;overflow-wrap:anywhere}
+.host{letter-spacing:.1em;font-size:11.5px;line-height:1.45;color:#dce5ff;text-transform:uppercase;font-weight:620}
+.hero h2{font-size:clamp(24px,2.1vw,31px);letter-spacing:-.032em;line-height:1.17;margin:8px 0 14px;font-weight:620}
+.heroSub{font-size:14px;gap:7px;color:#e8edff}
+.heroSub .ico,.cap .ico{width:17px;height:17px}
+.inside{padding:26px 30px 27px;display:flex;flex-direction:column;flex:1}
+.times{position:relative;gap:14px}
+.times .arrow{z-index:1}
+#body details{margin:17px 0 9px}
+#body summary{font-size:14px;font-weight:600;color:var(--accent);cursor:pointer}
+#body pre{max-height:230px;overflow:auto}
+.timeCard{min-width:0;flex:1;padding:19px 23px 20px;border-radius:16px;border:1px solid #e4e5ee;background:#fafafe}
+.cap{gap:7px;color:#64667c;font-size:14px;font-weight:550}
+.digits{font-size:clamp(38px,4vw,54px);font-weight:615;letter-spacing:-.047em;line-height:1.16;margin:7px 0 1px}
+.date{font-size:15px;font-weight:500;color:#545772}
+.next{border-color:#d5cffd;background:#f2f0ff}
+.next,.next .cap,.next .date{color:#5042c3}
+.arrow,.sig,.files,.icoSlot,.circle{flex:none;display:inline-grid;place-items:center}
+.arrow{position:absolute;top:50%;left:50%;width:38px;height:38px;border-radius:50%;background:white;border:1px solid #e0e0ed;transform:translate(-50%,-50%);box-shadow:0 3px 6px #1719420c;color:#5a50bd}
+.advice{margin:22px 0;gap:13px;align-items:flex-start}
+.sig,.files{width:42px;height:42px;background:#f2efff;color:var(--accent);border-radius:13px}
+.sig{margin-top:1px;background:#fff2dc;color:#995710}
+.advice strong,.fileWords strong{font-weight:625;line-height:1.35;font-size:16px}
+.advice p,.fileWords small,.step p,.privacy p{color:var(--soft);font-size:14px;line-height:1.47;margin-top:3px}
+.actions{gap:22px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.primary,.soft{font-size:15px;font-weight:600;border-radius:12px;min-height:47px;padding:11px 20px;gap:13px}
+.primary{background:var(--accent);color:white;box-shadow:0 3px 7px #5141c121}
+.primary:hover{background:#4233bd}
+.soft{background:var(--pale);color:#4436ae}
+.soft:hover{background:#e8e4ff}
+.plain{color:#555971;font-size:14px;font-weight:580}
+.plain:hover{color:#4839bb}
+.plain .ico{width:18px}
+aside{display:flex;flex-direction:column;gap:18px}
+.audit{padding:25px 27px 22px;display:flex;flex:1;flex-direction:column}
+.checkHead,.dlgHeader,footer{justify-content:space-between;gap:10px}
+.checkHead .ico{color:#7065c8;width:23px;height:23px}
+h2{font-size:21px;font-weight:640;letter-spacing:-.03em}
+ol{list-style:none;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between;margin:24px 0 21px}
+.step{position:relative;display:flex;align-items:flex-start;gap:13px;padding-bottom:20px;flex:1;overflow-wrap:anywhere}
+.step:last-child{padding-bottom:0;flex:0 0 auto}
+.step:not(:last-child):after{content:"";position:absolute;top:34px;bottom:3px;left:15px;width:1px;background:#e2e4ed}
+.icoSlot{position:relative;width:31px;height:31px;border-radius:50%;background:var(--softgreen);color:var(--green)}
+.icoSlot .ico{width:17px;height:17px;stroke-width:2.2}
+.step.info .icoSlot{background:var(--pale);color:var(--accent)}
+.step.warn .icoSlot{background:#fff2dc;color:#9a5909}
+.step strong{font-size:15px;font-weight:625}
+.privacy{border-top:1px solid var(--line);padding-top:18px;align-items:flex-start;gap:10px}
+.privacy .ico{width:19px;margin-top:1px;color:#72758b}
+.privacy p{margin-top:0;font-size:13px}
+.import{padding:23px 26px;text-align:left;justify-content:flex-start;gap:14px;flex-wrap:nowrap;color:var(--ink);border-radius:18px}
+.import .ico:last-child{margin-left:auto;color:#585771}
+.import:hover{border-color:#bbb6ed}
+.fileWords{display:flex;flex-direction:column}
+.fileWords small{font-size:13px;font-weight:450}
+footer{padding:21px 0 31px;color:#72758b;font-size:13px}
+footer .plain{font-size:13px;white-space:nowrap}
+[data-state=same] .next,[data-state=same] .sig{background:#edf9f4;border-color:#c1e8d7;color:#16664e}
+[data-state=same] .next :is(.cap,.date){color:#1c6c52}
+[data-state=cancelled] .next{background:#fff0ed;border-color:#f6c9c2;color:#962938}
+[data-state=cancelled] .next :is(.cap,.date){color:#9d3641}
+[data-state=cancelled] .next .digits{font-size:clamp(22px,2.55vw,36px);line-height:1.8}
+[data-state=cancelled] .sig{background:#fff0ed;color:var(--alert)}
+dialog{width:min(510px,94vw);max-height:90dvh;margin:auto;border-radius:21px;border:1px solid #dedfea;padding:0;color:var(--ink);box-shadow:0 20px 100px #0a103644}
+dialog::backdrop{background:#15193777;backdrop-filter:blur(3px)}
+.dialogInner{padding:25px 27px 28px}
+.dlgHeader{margin-bottom:14px}
+.circle{width:34px;height:34px;background:#f2f2f7;border-radius:100%}
+#body p{font-size:15px;color:#4f526c;margin:13px 0;overflow-wrap:anywhere}
+#body .primary,#body .soft{width:100%;margin-top:11px}
+#body .row{justify-content:space-between;border-bottom:1px solid var(--line);gap:14px;padding:10px 0;font-size:14px;color:var(--soft)}
+#body .row b{font-weight:600;font-size:14px;color:var(--ink);text-align:right;overflow-wrap:anywhere}
+#body label{display:flex;align-items:center;gap:12px;padding:11px 0;font-size:14px}
+#body .loader{display:block;font-weight:620}
+#body input[type=file]{display:block;width:100%;margin-top:6px;background:#f6f6fa;padding:11px;border-radius:10px}
+#body input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex-shrink:0}
+#body a{color:var(--accent);text-underline-offset:3px}
+#body textarea,pre{display:block;font:13px/1.6 Consolas,monospace;width:100%;padding:14px;background:#f4f4fa;border-radius:10px;border:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-wrap}
+#body textarea{font:15px/1.5 var(--face);height:175px}
+details{margin:16px 0;font-size:14px}summary{color:var(--accent);cursor:pointer;font-weight:600}
+#body .err,#error{color:var(--alert)}
+#error{padding:20px;border:1px solid #efc7c5;background:#fff0ed;border-radius:14px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1b203b;color:white;border-radius:12px;padding:13px 21px;box-shadow:0 4px 20px #21233822;font-size:15px;text-align:center;width:max-content;max-width:92vw}
+@media(min-width:1000px) and (max-height:820px){
+.bar{height:64px}.intro{margin:24px 0 19px}.hero{min-height:150px}.heroText{padding:23px 28px}.inside{padding:20px 26px 22px}.timeCard{padding:15px 20px}.digits{font-size:44px}.advice{margin:17px 0}.actions{padding-top:16px}.primary{min-height:43px}.audit{padding:21px 24px 18px}ol{margin:18px 0}.step{padding-bottom:14px}.import{padding:18px 22px}.privacy{padding-top:15px}footer{padding:15px 0 18px}h1{font-size:34px}}
+@media(max-width:1030px){.wrap{width:calc(100% - 56px)}.grid{gap:18px}.audit{padding:23px 21px}.import{padding:20px 19px}.inside{padding:22px}.timeCard{padding:17px 16px}.date{font-size:14px}.seg button{padding:8px 10px}.cap{font-size:13px}.intro{margin:28px 0 22px}.heroText{padding:25px}.step p{font-size:13px}.product{font-size:14px}.actions{gap:14px}.hero{min-height:160px}}
+@media(max-width:880px){.wrap{max-width:700px;width:calc(100% - 40px)}.bar{height:66px}.grid{display:block}.intro{align-items:flex-start;flex-direction:column;gap:18px}.event{margin-bottom:18px}.hero{min-height:160px}.inside{padding:24px}.date{font-size:15px}.digits{font-size:45px}.timeCard{padding:17px 20px}.audit{padding:23px}.step p{font-size:14px}.step{padding-bottom:18px}.product{display:none}h1{font-size:34px}.actions{gap:22px}.scenery{min-width:100%}}
+@media(max-width:530px){.wrap{width:calc(100% - 28px)}.bar{height:58px}.brand{font-size:24px;gap:6px}.brand img{width:29px;height:29px}.controls{gap:12px}.location{font-size:13px;gap:4px}#languages button{padding:3px 7px}.intro{gap:14px;margin:23px 0 15px}.mode{font-size:10px;margin-bottom:7px}h1{font-size:28px}#scenarios{width:100%}#scenarios button{flex:1 1 auto;padding:6px 4px;font-size:13px;min-height:32px}.heroText{max-width:75%;padding:23px 18px}.hero h2{font-size:23px}.hero{min-height:150px}.host{font-size:10px}.scenery{width:135%;left:-26%}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#15183666,transparent);z-index:-1}.inside{padding:16px 14px 19px}.times{gap:8px;align-items:stretch}.timeCard{padding:13px 10px;border-radius:13px}.cap{font-size:12px;gap:4px}.cap .ico{display:none}.digits{font-size:35px}.date{font-size:12px}.arrow{width:28px;height:28px}.arrow .ico{width:16px}.actions{flex-direction:column;gap:15px;padding-top:14px}.actions button{width:100%}.advice{gap:10px;margin:16px 0}.advice p{font-size:13px}.advice strong{font-size:15px}.sig{width:35px;height:35px}.card{border-radius:17px}footer{align-items:flex-start;font-size:12px}.audit{padding:21px}.dialogInner{padding:21px}.fileWords small{font-size:12px}.step p{font-size:13px}#body .row{flex-wrap:wrap;gap:3px 12px}}
+@media(prefers-reduced-motion:no-preference){.event.fresh .timeCard,.step{animation:enter .23s ease-out both}.step:nth-child(2){animation-delay:.045s}.step:nth-child(3){animation-delay:.09s}.step:nth-child(4){animation-delay:.13s}@keyframes enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+
+</style>
+</head>
+<body>
+<svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+<defs>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 6-7 11-7 11S5 16 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M7 3v4m10-4v4M4 10h16m-12 5h3m2 0h3"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M3 9V5q0-2 2-2h4m6 0h4q2 0 2 2v4m0 6v4q0 2-2 2h-4m-6 0H5q-2 0-2-2v-4"/><path d="m7 12 3 3 7-7"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1 0 7m-1-12v6h6"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><path d="M18 3v5m-2.5-2.5h5"/></symbol>
+<symbol id="files" viewBox="0 0 24 24"><path d="M3 8V6q0-2 2-2h4l3 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2Zm1 3h16"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q.2 7 8 11 7.8-4 8-11V5Z"/><path d="m8.7 11 2.5 2.5 4.3-4.3"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="detail" viewBox="0 0 24 24"><path d="m4 7 6 5-6 5m10 0h6"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c5-3 9 3 14 0v10c-5 3-9-3-14 0"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor"/></symbol>
+</defs></svg>
+<header>
+<div class="bar wrap">
+<div class="brand"><img alt="" width="36" height="36" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTUiIGZpbGw9IiM1NTQ1Y2YiLz48cGF0aCBkPSJNMjUgOGExNiAxNiAwIDEgMCAxNSAxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjQgMTZ2OWw3IDQiIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJtMzYgMyAyLjUgNi41TDQ1IDEybC02LjUgMi41TDM2IDIxbC0yLjUtNi41TDI3IDEybDYuNS0yLjVaIiBmaWxsPSIjYzhmZmJhIi8+PC9zdmc+Cg==">Ora</div>
+<span class="product" data-t="product">Schedule watch</span>
+<div class="controls">
+<label class="location"><svg class="ico"><use href="#pin"/></svg><span id="place">Pristina</span><svg class="ico small"><use href="#down"/></svg>
+<select id="zone" aria-label="Time zone">
+<option value="Europe/Belgrade">Pristina</option><option value="Europe/Tirane">Tirana</option>
+<option value="Europe/London">London</option><option value="America/New_York">New York</option>
+<option value="America/Los_Angeles">Los Angeles</option><option value="Asia/Kolkata">Kolkata</option>
+<option value="Asia/Tokyo">Tokyo</option><option value="Australia/Sydney">Sydney</option><option value="UTC">UTC</option>
+</select></label>
+<div id="languages" class="seg"><button id="en">EN</button><button id="sq">SQ</button></div>
+</div>
+</div>
+</header>
+<main class="wrap">
+<noscript>Ora needs JavaScript. Open the offline demo with scripting enabled.</noscript>
+<div class="intro">
+<div><div class="mode"><span id="modeDot"></span><span id="mode">Example · Local check</span></div>
+<h1 id="headline" aria-live="polite">Checking the schedule…</h1></div>
+<div id="scenarios" class="seg">
+<button data-demo="original" data-t="original">On time</button>
+<button data-demo="moved" data-t="moved">Rescheduled</button>
+<button data-demo="cancelled" data-t="cancelled">Cancelled</button>
+</div>
+<button id="reset" class="soft" hidden><svg class="ico"><use href="#refresh"/></svg><span data-t="reset">Back to example</span></button>
+</div>
+<div id="error" role="alert" hidden></div>
+<div class="grid" id="board" hidden>
+<section class="event card">
+<div class="hero">
+<svg viewBox="0 0 720 204" preserveAspectRatio="xMidYMid slice" class="scenery" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0.85" y2="1"><stop stop-color="#151939"/><stop offset=".48" stop-color="#3b3d83"/><stop offset=".78" stop-color="#7073c1"/><stop offset="1" stop-color="#f0b8a0"/></linearGradient>
+<linearGradient id="shade"><stop stop-color="#111738" stop-opacity=".7"/><stop offset=".9" stop-color="#111738" stop-opacity="0"/></linearGradient>
+<linearGradient id="dome"><stop stop-color="#d4dfff"/><stop offset=".42" stop-color="#929ddd"/><stop offset=".43" stop-color="#6877b9"/><stop offset="1" stop-color="#3f4c88"/></linearGradient>
+<radialGradient id="haze"><stop stop-color="#8cebd4" stop-opacity=".28"/><stop offset="1" stop-color="#92e5ca" stop-opacity="0"/></radialGradient>
+<linearGradient id="ribbon" x1=".1" x2=".5" y1=".9" y2="0"><stop stop-color="#67f5c6" stop-opacity=".02"/><stop offset=".45" stop-color="#73ebd8" stop-opacity=".7"/><stop offset="1" stop-color="#6bc1eb" stop-opacity="0"/></linearGradient>
+<path id="fir" d="M-12 0h24L5-12h5l-6-9h4l-5-9h3L0-45l-6 15h3l-5 9h4l-6 9h5Z"/>
+<path id="spark" d="M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z"/>
+</defs>
+<rect width="720" height="204" fill="url(#sky)"/>
+<ellipse cx="495" cy="80" rx="230" ry="135" fill="url(#haze)"/>
+<path fill="url(#ribbon)" d="M200 100Q367 54 395 41T510 25Q548 32 602 -52L719-58Q541 74 508 64T387 79T200 100Z"/>
+<path fill="url(#ribbon)" opacity=".6" d="M363 106Q436 62 515 68S656-19 717-24L752-12Q675 36 628 64T514 79T363 106Z"/>
+<g id="stars" fill="#fff" opacity=".88"></g>
+<g fill="#ecfcff"><use href="#spark" x="399" y="32"/><use href="#spark" x="512" y="61"/><use href="#spark" x="338" y="84"/><use href="#spark" x="678" y="39"/></g>
+<path d="M651 16a21 21 0 1 0 12 36 21 21 0 0 1-12-36" fill="#fff1cd"/>
+<path fill="#646aa5" d="m0 143 98-30 77 17 108-43 63 25 55-20 72 18 46 4 54-29 40 34 78-47 29 16v116H0Z"/>
+<path fill="#b2c1e9" d="m602 126 89-54 29 16v21l-22-15-6 6-12-6-17 16-9-4-23 14zM522 113l51-28 35 30-24-12 1 7-16-13-22 13 3-6Z"/>
+<path d="m0 164 148-20 61-30 67 27 65-17 65 13 64-40 71 45 33-21 58 15 88-38v106H0Z" fill="#303b72"/>
+<path d="m406 137 64-40 42 27-28-8-13-10-16 19-2-7Z" fill="#8296cc"/>
+<path d="M0 154 66 118l112 34 73 4 95 12 71-17 48 3 57-11 111 6 87-21v76H0Z" fill="#1a244c"/>
+<g fill="#182043" id="trees"></g>
+<path d="M376 204q124-68 193-65t151 40v25Z" fill="#b3c9f7"/>
+<path d="M376 204q118-41 166-44t86 3l-24 10 116 6v25Z" fill="#536599"/>
+<g transform="translate(527 57)">
+<path d="m50 18 36-18 5 12-35 17Z" fill="#141f42" stroke="#93aeef" stroke-width="2"/>
+<path d="m83 0 4-2 7 15-5 2Z" fill="#dae6ff"/>
+<path d="M2 53a45 45 0 0 1 90 0Z" fill="url(#dome)"/>
+<path d="M47 9q25 12 24 45H59Q60 21 42 9Z" fill="#192345"/>
+<path d="M45 9Q26 15 24 52M38 10Q8 28 13 52" fill="none" stroke="#f1f3ff" stroke-opacity=".7"/>
+<ellipse cx="47" cy="52" rx="48" ry="5" fill="#293458"/>
+<path d="M4 54q38 7 86 0v37q-44 8-86 0Z" fill="url(#dome)"/>
+<path d="M5 57q49 7 83-1v9q-45 8-83 0Z" fill="#333d70"/>
+<path d="M10 61h11m6 1h11m6 1h10m6-1h10m6-1h8" stroke="#ffca83" stroke-width="4"/>
+<path d="M41 94V73h13v21" fill="#192345"/>
+<path d="M44 94V76h7v18" fill="#ffca83"/>
+</g>
+<path d="M570 151q-32 10 6 18t-63 41h61q72-23 14-39t-11-20" fill="#ffe9c9" opacity=".85"/>
+<path fill="#161d40" d="M0 150q210 5 307 21t199 33H0Zm585 54q108-34 135-45v45Z"/>
+<g fill="#141d40"><use href="#fir" transform="translate(483 188)scale(1.1)"/><use href="#fir" transform="translate(462 191)scale(1.65)"/><use href="#fir" transform="translate(643 190)scale(1.25)"/><use href="#fir" transform="translate(664 189)scale(1.55)"/><use href="#fir" transform="translate(702 193)scale(2.8)"/></g>
+<rect width="720" height="204" fill="url(#shade)"/>
+</svg>
+<div class="heroText"><div class="host" id="host"></div><h2 id="title"></h2><div class="heroSub"><svg class="ico"><use href="#time"/></svg><span id="duration"></span></div></div>
+</div>
+<div class="inside">
+<div class="times">
+<div class="timeCard old"><div class="cap"><svg class="ico"><use href="#calendar"/></svg><span data-t="saved">Your calendar</span></div><div id="oldTime" class="digits"></div><div id="oldDate" class="date"></div></div>
+<span class="arrow"><svg class="ico"><use href="#arrow"/></svg></span>
+<div class="timeCard next"><div class="cap"><svg class="ico"><use href="#time"/></svg><span data-t="latest">Latest notice</span></div><div id="newTime" class="digits"></div><div id="newDate" class="date"></div></div>
+</div>
+<div class="advice"><span class="sig"><svg class="ico"><use id="adviceIcon" href="#moon"/></svg></span><div><strong id="why"></strong><p id="tip"></p></div></div>
+<div class="actions"><button id="action" class="primary"><span id="actionTxt"></span><svg class="ico"><use href="#arrow"/></svg></button><button id="inspect" class="plain"><svg class="ico"><use href="#detail"/></svg><span data-t="details">See evidence</span></button></div>
+</div></section>
+<aside>
+<section class="audit card"><div class="checkHead"><h2 data-t="checks">Ora’s checks</h2><svg class="ico"><use href="#scan"/></svg></div>
+<ol id="checks"></ol>
+<div class="privacy"><svg class="ico"><use href="#shield"/></svg><p data-t="privacy">Your calendar stays on this device. Nothing is changed automatically.</p></div>
+</section>
+<button id="import" class="card import"><span class="files"><svg class="ico"><use href="#files"/></svg></span><span class="fileWords"><strong data-t="local">Check my files</strong><small data-t="formats">Calendar (.ics) + notice (.json)</small></span><svg class="ico"><use href="#arrow"/></svg></button>
+</aside>
+</div>
+<footer><span id="note"></span><button id="about" class="plain" data-t="how">How it works</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dlgTitle"><div class="dialogInner"><div class="dlgHeader"><h2 id="dlgTitle"></h2><button class="circle" id="closeDlg" aria-label="Close"><svg class="ico"><use href="#close"/></svg></button></div><div id="body"></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module">
+const ORA_DEMO={"status.json":{"mode":"example"},"example.ics":"BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Ora//Personal schedule example//EN\nBEGIN:VEVENT\nUID:sky-28@ora.example\nDTSTAMP:20261226T080000Z\nSEQUENCE:1\nSUMMARY:Winter sky livestream\nDTSTART:20261228T223000Z\nDTEND:20261228T231500Z\nEND:VEVENT\nEND:VCALENDAR\n","original.json":{"schema":1,"source":"North Window Observatory","uid":"sky-28@ora.example","title":"Winter sky livestream","revision":1,"status":"confirmed","startsAt":"2026-12-28T14:30:00-08:00","zone":"America/Los_Angeles","durationMinutes":45},"moved.json":{"schema":1,"source":"North Window Observatory","uid":"sky-28@ora.example","title":"Winter sky livestream","revision":2,"status":"confirmed","startsAt":"2026-12-28T16:30:00-08:00","zone":"America/Los_Angeles","durationMinutes":45},"cancelled.json":{"schema":1,"source":"North Window Observatory","uid":"sky-28@ora.example","title":"Winter sky livestream","revision":3,"status":"cancelled","startsAt":"2026-12-28T16:30:00-08:00","zone":"America/Los_Angeles","durationMinutes":45}};
+// Pure functions shared by the agent, the CLI and the browser. No network or Date.parse of local dates.
+const minute = 60_000;
+const DEFAULT_ZONE = "Europe/Belgrade"; // IANA rules used in Pristina
+const formats = new Map();
+function insist(ok, message) { if (!ok) throw new Error(message); }
+function zoneOK(zone) {
+  return typeof zone === "string" && /^(?:UTC|[A-Za-z_]+(?:\/[A-Za-z_+-]+){1,2})$/.test(zone) &&
+    (() => {try { formatter(zone); return true; } catch { return false; }})();
+}
+function formatter(zone) {
+  if (!formats.has(zone)) {
+    if (formats.size > 64) formats.clear();
+    formats.set(zone, new Intl.DateTimeFormat("en-CA", {
+      timeZone:zone, calendar:"gregory", numberingSystem:"latn", hourCycle:"h23",
+      year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"
+    }));
+  }
+  return formats.get(zone);
+}
+function wall(ms, zone) {
+  const fields = {};
+  for (const {type,value} of formatter(zone).formatToParts(ms)) if(type !== "literal") fields[type] = value;
+  const {year,month,day,hour,minute:min,second} = fields;
+  return {date:year+"-"+month+"-"+day, clock:hour+":"+min, second, minutes:+hour*60+(+min)};
+}
+function localDay(ms, zone) {return wall(ms,zone).date;}
+function utcStamp(ms) {
+  return new Date(ms).toISOString().slice(0,19).replace(/[-:]/g,"")+"Z";
+}
+function naive(parts) {
+  const [y,mo,d,h,mi,s] = parts.map(Number);
+  const value = Date.UTC(y,mo-1,d,h,mi,s);
+  insist(Number.isFinite(value) && y>=1900 && y<=9998 && utcStamp(value).replace("T","")===parts.join("")+"Z","Invalid date or time.");
+  return value;
+}
+function parseCalendarTime(text, zone) {
+  const match = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/.exec(text);
+  insist(match,"Use a timed event in UTC or an IANA time zone.");
+  const center = naive(match.slice(1,7));
+  if(match[7]) {
+    insist(!zone,"Use UTC or a time zone, not both.");
+    return center;
+  }
+  insist(zoneOK(zone),"Floating or unknown time zone. Export the event with its time zone.");
+  // Get offsets on both sides of a crossing, including half-hour transitions.
+  const offsets = new Set();
+  for (const days of [-2,-1,0,1,2]) {
+    const probe = center + days*86400000;
+    const w = wall(probe,zone);
+    const local = Date.parse(w.date+"T"+w.clock+":"+w.second+"Z");
+    offsets.add(local-probe);
+  }
+  const matches = [...offsets].map(o=>center-o).filter(ms=>{
+    const w=wall(ms, zone);
+    return w.date.replaceAll("-","")+"T"+w.clock.replace(":","")+w.second === text;
+  });
+  insist(matches.length !== 0, "This local time does not exist. Check the daylight-saving transition.");
+  insist(matches.length === 1, "This local time occurs twice. Use UTC to identify the right one.");
+  return matches[0];
+}
+function clean(value,max=120) {
+  return typeof value==="string" && value.length>0 && value.length<=max &&
+    value.trim()===value && !/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/u.test(value);
+}
+function validUID(s) {return clean(s,200) && /^[a-zA-Z0-9_.@+~-]+$/.test(s);}
+function readNotice(obj) {
+  insist(obj && typeof obj==="object" && !Array.isArray(obj) && obj.schema===1,"Unsupported notice format.");
+  const {uid,revision,source,title,startsAt,zone,durationMinutes,status}=obj;
+  insist(validUID(uid) && clean(source) && clean(title,240),"Invalid organizer, title or event ID.");
+  insist(Number.isSafeInteger(revision) && revision>0 && revision<2147483647,"Invalid revision.");
+  insist(status==="confirmed"||status==="cancelled","Unknown event status.");
+  insist(zoneOK(zone),"Unknown organizer time zone.");
+  insist(Number.isInteger(durationMinutes) && durationMinutes>0 && durationMinutes<=10080,"Invalid duration.");
+  const m = typeof startsAt==="string" && /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)(Z|[+-](?:0\d|1[0-4]):[0-5]\d)$/.exec(startsAt);
+  insist(m && m[6]==="00" && !startsAt.endsWith("-00:00"),"Use an offset and a whole minute for the announced time.");
+  naive(m.slice(1,7));
+  const start=Date.parse(startsAt);
+  insist(Number.isFinite(start),"Invalid announcement time.");
+  const w=wall(start,zone);
+  insist(w.date+"T"+w.clock+":"+w.second===startsAt.slice(0,19),"The UTC offset disagrees with the organizer time zone.");
+  return {schema:1,uid,source,title,revision,status,startsAt,zone,durationMinutes,start,end:start+durationMinutes*minute};
+}
+function readCalendar(raw) {
+  insist(typeof raw==="string" && raw.length<65536, "Use one calendar file smaller than 64 KB.");
+  const lines=raw.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n").replace(/\n[ \t]/g,"").trimEnd().split("\n");
+  insist(lines[0]==="BEGIN:VCALENDAR"&&lines.at(-1)==="END:VCALENDAR","Expected one iCalendar file.");
+  let event=false, finished=false, version=false;
+  const fields=new Map(), skip=[];
+  for(const line of lines.slice(1,-1)){
+    if(line==="BEGIN:VEVENT"){ insist(!event&&!finished,"Export only one event."); event=true;continue; }
+    if(line==="END:VEVENT"){ insist(event,"Malformed calendar."); finished=true;event=false;continue; }
+    if(!line)continue;
+    const idx=line.indexOf(":");
+    insist(idx>0&&!/[\u0000-\u001f\u007f]/.test(line),"Malformed calendar line.");
+    const header=line.slice(0,idx), value=line.slice(idx+1);
+    const [key,...params]=header.split(";");
+    const name=key.toUpperCase();
+    insist(!["BEGIN","END","METHOD","RRULE","EXDATE","RDATE","RECURRENCE-ID","EXRULE"].includes(name),"Use one non-recurring personal event without alarms or invitations.");
+    if(!event) {
+      if(name==="VERSION"){insist(value==="2.0"&&!version,"Invalid calendar version.");version=true;}
+      else insist(name==="PRODID"||name==="CALSCALE"||name.startsWith("X-"),"Unsupported calendar metadata.");
+      continue;
+    }
+    if (!["UID","SUMMARY","DTSTART","DTEND","SEQUENCE","DTSTAMP","STATUS"].includes(name)) {
+      skip.push(name); continue;
+    }
+    insist(!fields.has(name),"Duplicate field "+name+".");
+    let zone;
+    if(params.length) {
+      insist(["DTSTART","DTEND"].includes(name)&&params.length===1&&params[0].startsWith("TZID="),"Unsupported calendar parameters.");
+      zone=params[0].slice(5);insist(zoneOK(zone),"Unknown time zone.");
+    }
+    fields.set(name,{value,zone});
+  }
+  insist(finished&&!event&&version,"Expected a complete iCalendar 2.0 event.");
+  const get=key=>fields.get(key)?.value;
+  const uid=get("UID"),title=(get("SUMMARY")||"").replace(/\\([\\,;])/g,"$1");
+  insist(validUID(uid)&&clean(title,240),"Add a valid event ID and title.");
+  insist(!get("STATUS")||get("STATUS")==="CONFIRMED","Only active calendar items can be checked.");
+  const t=key=>parseCalendarTime(get(key),fields.get(key)?.zone);
+  const start=t("DTSTART"),end=t("DTEND");
+  insist(end>start&&end-start<=10080*minute&&(start%minute)===0&&(end%minute)===0,"Invalid event length or partial minute.");
+  const seq=get("SEQUENCE")??"0";
+  insist(/^(0|[1-9]\d{0,9})$/.test(seq)&&+seq<2147483647,"Invalid sequence.");
+  return {uid,title,sequence:+seq,start,end,hasExtraFields:skip.length>0};
+}
+
+
+
+function check(calendarText, rawNotice, options = {}) {
+  const {zone=DEFAULT_ZONE, previous=null, now=Date.now()} = options;
+  insist(zoneOK(zone),"Choose a valid local time zone.");
+  const event=readCalendar(calendarText);
+  const notice=readNotice(rawNotice);
+  insist(event.uid===notice.uid,"These two records belong to different events.");
+  if (previous) {
+    const before=readNotice(previous);
+    insist(before.source===notice.source && before.uid===notice.uid,"The organizer or event identifier changed.");
+    insist(before.revision<=notice.revision,"Refused an older announcement.");
+    if(before.revision===notice.revision) insist(JSON.stringify(before)===JSON.stringify(notice),"The same revision contains conflicting information.");
+  }
+  const shift=(notice.start-event.start)/60000, span=(event.end-event.start)/60000;
+  const from=wall(event.start,zone),to=wall(notice.start,zone);
+  const dayDelta=(Date.parse(to.date+"T00:00:00Z")-Date.parse(from.date+"T00:00:00Z"))/86400000;
+  const risks=[];
+  if (shift) risks.push("start");
+  if (dayDelta) risks.push("date");
+  if (span!==notice.durationMinutes) risks.push("duration");
+  if (event.title!==notice.title) risks.push("title");
+  if (to.minutes<7*60 || to.minutes>=23*60) risks.push("night");
+  const state = notice.status==="cancelled" ? "cancelled" :
+    notice.end<=now ? "past" : notice.start<=now ? "started" :
+    event.sequence>notice.revision ? "older" :
+    event.title!==notice.title ? "identity" :
+    shift||span!==notice.durationMinutes ? "changed" : "same";
+  return {event,notice,zone,state,shift,span,dayDelta,from,to,risks,
+    mayExport:state==="changed"&&!event.hasExtraFields};
+}
+
+// Fold at 75 octets without splitting a UTF-8 code point. The space is part of the next line.
+const utf8=new TextEncoder();
+function fold(line) {
+  let buf="",count=0;
+  for (const ch of line) {
+    const len=utf8.encode(ch).length;
+    if(count+len>75){buf+="\r\n ";count=1;}
+    buf+=ch;count+=len;
+  }
+  return buf;
+}
+const escapeText=s=>s.replace(/[\\;,]/g,c=>"\\"+c);
+function calendarCopy(input,notice,{approved=false,now=Date.now(),previous=null,zone=DEFAULT_ZONE}={}) {
+  insist(approved===true,"Review and confirm the proposed change first.");
+  const report=check(input,notice,{previous,now,zone});
+  insist(report.mayExport,"No safe calendar change is available.");
+  const n=report.notice;
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Ora//Local schedule check//EN",
+    "BEGIN:VEVENT","UID:"+n.uid,"DTSTAMP:"+utcStamp(now),
+    "SEQUENCE:"+Math.max(n.revision,report.event.sequence+1),"SUMMARY:"+escapeText(n.title),
+    "DTSTART:"+utcStamp(n.start),"DTEND:"+utcStamp(n.end),
+    "STATUS:CONFIRMED","END:VEVENT","END:VCALENDAR",""].map(fold).join("\r\n");
+}
+function reading(result) {
+  const {event,notice,state,from,to,shift,dayDelta,zone,mayExport}=result;
+  return {state, uid:event.uid, revision:notice.revision, source:notice.source,
+    savedLocal:from.date+" "+from.clock, organizerLocal:to.date+" "+to.clock, zone, shiftMinutes:shift,
+    localDayDelta:dayDelta, needsHuman:state!=="same", exportAfterReview:mayExport, risks:result.risks};
+}
+
+
+{
+
+
+
+const $=id=>document.getElementById(id);
+const all=selector=>[...document.querySelectorAll(selector)];
+const sourceFiles=typeof ORA_DEMO==="undefined"?null:ORA_DEMO;
+const params=new URLSearchParams(location.search);
+const fixed=Date.parse("2026-12-26T12:00Z");
+const cityNames=[["Pristina","Prishtinë"],["Tirana","Tiranë"],["London","Londër"],["New York","Nju Jork"],
+  ["Los Angeles","Los Anxhelos"],["Kolkata","Kalkutë"],["Tokyo","Tokio"],["Sydney","Sidnej"],["UTC","UTC"]];
+let sq=(params.get("lang")||document.documentElement.lang)==="sq";
+let view="example", variant=["original","moved","cancelled"].includes(params.get("demo"))?params.get("demo"):"moved";
+let status={mode:"example"}, report, imported, demo, timer, lastZone, serial=0;
+const t=(en,al)=>sq?al:en;
+const ui={product:"Kontrolli i orarit",original:"Në orar",moved:"Ora ndryshoi",cancelled:"Anuluar",reset:"Kthehu te shembulli",saved:"Kalendari yt",latest:"Njoftimi i ri",details:"Shiko provat",checks:"Kontrollet e Orës",privacy:"Kalendari yt mbetet në këtë pajisje. Asgjë s’ndryshon automatikisht.",local:"Kontrollo skedarët e mi",formats:"Kalendari (.ics) + njoftimi (.json)",how:"Si funksionon"};
+const labels=all("[data-t]").map(el=>[el,el.textContent]);
+const field=(id,value)=>{$(id).textContent=value;};
+const z=()=>$("zone").value;
+const place=()=>$("zone").selectedOptions[0].textContent;
+const now=()=>view==="example"?fixed:Date.now();
+const clock=(ms,zone=z())=>wall(ms,zone).clock;
+// Small-ICU browsers may silently use English for sq-AL. Derive the weekday from the local date.
+const sqWeek=["E diel","E hënë","E martë","E mërkurë","E enjte","E premte","E shtunë"];
+const sqMonth=["jan","shk","mar","pri","maj","qer","korr","gush","sht","tet","nën","dhj"];
+const weekday=(ms,zone)=>sq?sqWeek[new Date(wall(ms,zone).date+"T00:00:00Z").getUTCDay()]:
+  new Intl.DateTimeFormat("en-GB",{timeZone:zone,weekday:"long"}).format(ms);
+function day(ms,zone=z(),brief=false){
+  if(!sq)return new Intl.DateTimeFormat("en-GB",{timeZone:zone,
+    weekday:brief?undefined:"short",day:"numeric",month:"short",year:brief?undefined:"numeric"}).format(ms);
+  const [y,m,d]=wall(ms,zone).date.split("-").map(Number);
+  const short=d+" "+sqMonth[m-1];
+  return brief?short:weekday(ms,zone)+", "+short+" "+y;
+}
+const full=(ms,zone=z())=>day(ms,zone)+" · "+clock(ms,zone);
+const loc=zone=>[...$("zone").options].find(x=>x.value===zone)?.textContent||zone.replaceAll("_"," ");
+const textNode=(tag,txt,cls)=>{
+  const e=document.createElement(tag);
+  if(txt!==undefined)e.textContent=txt;
+  if(cls)e.className=cls;
+  return e;
+};
+const svg=(tag,atts={})=>{
+  const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  Object.entries(atts).forEach(([key,val])=>el.setAttribute(key,String(val)));
+  return el;
+};
+function landscape(){
+  let seed=596;
+  const random=()=>((seed=seed*16807%2147483647)/2147483647);
+  for(let i=0;i<95;i++)$("stars").append(svg("circle",{cx:random()*720,cy:random()*120,r:.35+random()*.94,opacity:.25+random()*.75}));
+  for(let x=278;x<734;x+=7+random()*14){
+    if(x>508&&x<627)continue;
+    $("trees").append(svg("use",{href:"#fir",transform:"translate("+x+" "+(172+random()*17)+")scale("+(.4+random()*.95)+")"}));
+  }
+}
+function language(){
+  document.documentElement.lang=t("en","sq");
+  for(const [el,en] of labels)el.textContent=t(en,ui[el.dataset.t]||en);
+  [...$("zone").options].forEach((op,i)=>{op.textContent=t(...cityNames[i]);});
+  for(const code of ["en","sq"])$(code).setAttribute("aria-pressed",String(document.documentElement.lang===code));
+  $("zone").setAttribute("aria-label",t("Time zone","Zona kohore"));
+  $("closeDlg").setAttribute("aria-label",t("Close","Mbyll"));
+  document.title="Ora · "+t("Schedule watch",ui.product);
+}
+function step(icon,title,body,type=""){
+  const li=textNode("li",undefined,"step "+type);
+  const slot=textNode("span",undefined,"icoSlot");
+  const image=svg("svg",{class:"ico","aria-hidden":true});
+  image.append(svg("use",{href:"#"+icon}));slot.append(image);
+  const d=textNode("div");
+  d.append(textNode("strong",title),textNode("p",body));
+  li.append(slot,d);$("checks").append(li);
+}
+function alertText(r) {
+  const {notice:n,state,shift,dayDelta,mayExport,risks,span}=r;
+  const hours=Math.abs(shift)/60;
+  const delta=hours===Math.floor(hours)?hours+t(hours===1?" hour":" hours"," orë"):Math.abs(shift)+" min";
+  const move=shift>0?t(delta+" later",delta+" më vonë"):t(delta+" earlier",delta+" më herët");
+  const targetDay=weekday(n.start,z());
+  const length=n.durationMinutes!==span;
+  const midnight=dayDelta!==0;
+  if(state==="cancelled")return [t("This event was cancelled.","Ngjarja u anulua."),t("Leave the old slot unconfirmed","Konfirmoje para se ta heqësh"),t("The notice cancels this event. Ora leaves your calendar untouched.","Njoftimi e anulon ngjarjen. Ora nuk e fshin nga kalendari."),"flag"];
+  if(state==="same")return [t("Your calendar matches.","Orari përputhet."),t("No change needed","S’ka nevojë për ndryshim"),t("The start time and duration agree in both records.","Ora e fillimit dhe kohëzgjatja përputhen në të dy skedarët."),"tick"];
+  if(state==="changed"){
+    const headline=midnight?t("A new day on your calendar.","Ndryshoi edhe dita."):shift?t("Your start time changed.","Ndryshoi ora e fillimit."):t("The end time changed.","Ndryshoi ora e mbarimit.");
+    const why=shift?move+(midnight?t(" · Now "+targetDay," · "+targetDay):""):t("Duration","Kohëzgjatja")+" · "+span+" → "+n.durationMinutes+" min";
+    const tip=!mayExport?t("Extra event fields need manual review. A copy could lose details.","Ngjarja ka fusha shtesë. Kontrolloji me dorë për të ruajtur hollësitë."):
+      length?t("The new end is ","Përfundimi i ri është ")+full(n.end)+".":
+      midnight&&risks.includes("night")?t("Check the date before setting a late-night reminder.","Kontrollo datën para se të vendosësh një alarm natën."):
+      midnight?t("The date changes in your time zone. Check the new day.","Data ndryshon në zonën tënde kohore. Kontrollo ditën e re."):
+      t("Review the times before saving a calendar copy.","Kontrollo oraret para se të ruash një kopje.");
+    return [headline,why,tip,risks.includes("night")?"moon":"time"];
+  }
+  const explanation={older:t("Your calendar has a newer revision.","Kalendari ka një version më të ri."),identity:t("The titles differ.","Titujt dallojnë."),past:t("This event has ended.","Kjo ngjarje ka përfunduar."),started:t("This event has started.","Kjo ngjarje ka filluar.")};
+  return [explanation[state],t("No calendar copy available","Kopjimi është çaktivizuar"),t("Check the organizer’s details before taking action.","Verifiko detajet me organizatorin para se të veprosh."),"flag"];
+}
+function selected() {
+  if(view==="files")return imported;
+  if(view==="verified")return {cal:demo.cal,notice:status.notice};
+  return {cal:demo.cal,notice:demo[variant]};
+}
+function validLive(){
+  const age=Date.now()-Date.parse(status.checkedAt);
+  return status.mode==="verified"&&age>=-5000&&age<90000;
+}
+function render(){
+  language();field("place",place());
+  const example=view==="example", own=view==="files";
+  document.body.dataset.source=view;
+  $("scenarios").hidden=!example;$("reset").hidden=!own;
+  all("[data-demo]").forEach(b=>b.setAttribute("aria-pressed",String(variant===b.dataset.demo)));
+  $("error").hidden=true;
+  $("board").hidden=true;
+  report=null;
+  field("mode",example?t("Example · Local check","Shembull · Kontroll lokal"):own?t("Your files · Local check","Skedarët e tu · Kontroll lokal"):validLive()?t("Fly connector · Checked ","Lidhja Fly · Kontrolluar ")+clock(Date.parse(status.checkedAt)):t("Waiting for source","Në pritje të burimit"));
+  field("note",example?t("Fictional event · Example clock set to 26 Dec 2026","Ngjarje e sajuar · Shembulli përdor 26 dhjetor 2026"):own?t("Local files · Uses your device clock","Skedarë lokalë · Përdoret ora e pajisjes"):t("Fly Sprite · Sample calendar · Checks every 30 seconds","Fly Sprite · Kalendar shembull · Kontroll çdo 30 sekonda"));
+  if(!example&&!own&&!validLive()){
+    field("headline",t("Waiting for a fresh notice.","Po presim një njoftim të ri."));
+    field("error",t("The organizer could not be verified. Ora will retry in 30 seconds. No changes are available.","Njoftimi s’u verifikua. Ora do të riprovojë pas 30 sekondash. Ndryshimet janë çaktivizuar."));$("error").hidden=false;
+    return;
+  }
+  try {
+    const {cal,notice}=selected();
+    report=check(cal,notice,{zone:z(),now:now()});
+  } catch {
+    field("headline",t("Could not verify these records.","Këto të dhëna nuk përputhen."));
+    field("error",t("Check the source, dates and event ID.","Kontrollo burimin, datat dhe ID-në e ngjarjes."));$("error").hidden=false;
+    return;
+  }
+  const {event:e,notice:n,state,span,dayDelta,from,to,mayExport,risks}=report;
+  const cancelled=state==="cancelled",same=state==="same";
+  const [headline,why,tip,icon]=alertText(report);
+  document.body.dataset.state=state;
+  field("headline",headline);field("why",why);field("tip",tip);
+  $("adviceIcon").setAttribute("href","#"+icon);
+  field("host",n.source);field("title",!own&&sq&&e.title==="Winter sky livestream"?"Qielli i dimrit drejtpërdrejt":e.title);
+  field("duration",(cancelled?span:n.durationMinutes)+" min  ·  "+place());
+  field("oldTime",from.clock);field("oldDate",day(e.start));
+  field("newTime",cancelled?t("Cancelled","Anuluar"):to.clock);
+  field("newDate",cancelled?t("No new time","Pa orar të ri"):day(n.start));
+  field("actionTxt",mayExport?t("Review change","Shqyrto ndryshimin"):same?t("View summary","Shiko përmbledhjen"):t("Draft a question","Përgatit pyetjen"));
+  $("checks").replaceChildren();
+  step("tick",t("Same event ID","E njëjta ID"),t("Calendar v","Kalendari v")+e.sequence+" · "+t("Notice v","Njoftimi v")+n.revision);
+  step("time",t("Organizer’s time","Ora e organizatorit"),cancelled?t("Cancellation received","Njoftim për anulim"):loc(n.zone)+" · "+day(n.start,n.zone,true)+" · "+clock(n.start,n.zone));
+  if(cancelled)step("flag",t("Event cancelled","Ngjarja u anulua"),t("No replacement was offered.","Nuk u ofrua orar i ri."),"warn");
+  else step(dayDelta?"moon":"pin",dayDelta?t("Different local date","Data lokale ndryshoi"):t("Local date unchanged","Data lokale mbetet njësoj"),place()+" · "+from.clock+" → "+to.clock+(dayDelta?" ("+(dayDelta>0?"+":"")+dayDelta+t(Math.abs(dayDelta)===1?" day":" days"," ditë")+")":""),dayDelta?"warn":"info");
+  step(same?"tick":"shield",same?t("All set","Në rregull"):t("You decide","Ti vendos"),
+    same?t("Both schedules agree.","Të dy oraret përputhen."):mayExport?t("Review before saving a copy.","Shqyrtoje para se të ruash kopjen."):t("No automatic update.","Asnjë përditësim automatik."),same?"":"info");
+  $("board").hidden=false;
+  const card=document.querySelector(".event");
+  card.classList.remove("fresh");void card.offsetWidth;card.classList.add("fresh");
+  lastZone=z();
+}
+
+const dialog=$("dialog"),body=$("body");
+function openDialog(title){
+  if(dialog.open)dialog.close();
+  serial++;body.replaceChildren();field("dlgTitle",title);
+  dialog.showModal();dialog.scrollTop=0;
+}
+function row(label,value){
+  const line=textNode("div",undefined,"row");
+  line.append(textNode("span",label),textNode("b",String(value)));
+  body.append(line);
+}
+function addButton(label,fn,style="primary"){
+  const btn=textNode("button",label,style);btn.onclick=fn;body.append(btn);return btn;
+}
+function info(text,cls){ const p=textNode("p",text,cls);body.append(p);return p; }
+function download(name,content,type){
+  const link=textNode("a");link.download=name;
+  link.href=URL.createObjectURL(new Blob([content],{type:type+";charset=utf-8"}));
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),15000);
+}
+function notice(txt){
+  clearTimeout(timer);field("toast",txt);$("toast").hidden=false;
+  timer=setTimeout(()=>{$("toast").hidden=true;},4200);
+}
+function evidence(){
+  const {event:e,notice:n,from,to,shift,state,span}=report;
+  openDialog(t("What Ora compared","Çfarë krahasoi Ora"));
+  info(view==="files"?t("These files came from your device. Confirm who sent them.","Skedarët erdhën nga pajisja jote. Verifiko kush t’i dërgoi."):view==="example"?t("Both records are fictional. The example uses a fixed date.","Të dy skedarët janë shembuj. Përdoret një datë fikse."):t("Fresh notice from a Fly connector. Event details are synthetic.","Njoftim nga lidhja Fly. Ngjarja është e sajuar."));
+  row(t("Event ID","ID e ngjarjes"),e.uid);row(t("Calendar title","Titulli në kalendar"),e.title);
+  row(t("Notice title","Titulli në njoftim"),n.title);
+  row(t("Source","Burimi"),n.source);row(t("Revision","Versioni"),e.sequence+" → "+n.revision);
+  row(t("Organizer’s zone","Zona e organizatorit"),n.zone);
+  row(t("Notice time","Ora e njoftuar"),n.startsAt);
+  row(t("Your zone","Zona jote"),z());row(t("Saved locally","I ruajtur"),from.date+" "+from.clock);
+  if(state!=="cancelled"){
+    row(t("New local time","Ora lokale e re"),to.date+" "+to.clock);
+    row(t("Change","Dallimi"),(shift>0?"+":"")+shift+" min");
+    row(t("Duration","Kohëzgjatja"),span+" → "+n.durationMinutes+" min");
+    row(t("New end","Mbarimi i ri"),full(n.end));
+  }else row(t("Status","Gjendja"),t("Cancelled","Anuluar"));
+  if(view==="verified")row(t("Last check","Kontrolli i fundit"),status.checkedAt);
+  const detail=textNode("details");
+  detail.append(textNode("summary",t("Inspect source records","Shiko të dy skedarët")));
+  const {cal,notice:obj}=selected();
+  const {start,end,...plain}=obj;
+  detail.append(textNode("pre",cal),textNode("pre",JSON.stringify(plain,null,2)));body.append(detail);
+  if(view==="example"){
+    addButton(t("Get example calendar","Shkarko kalendarin"),()=>download("sample.ics",cal,"text/calendar"),"soft");
+    addButton(t("Get example notice","Shkarko njoftimin"),()=>download("notice.json",JSON.stringify(plain,null,2),"application/json"),"soft");
+  }
+  addButton(t("Close","Mbyll"),()=>dialog.close());
+}
+function draft(){
+  const {event:e,notice:n,state}=report;
+  openDialog(t("Ask the organizer","Pyet organizatorin"));
+  info(t("Edit this draft before sending it yourself. Ora has no access to your mail.","Ndryshoje këtë tekst para se ta dërgosh vetë. Ora nuk ka qasje në postën tënde."));
+  const box=textNode("textarea");box.setAttribute("aria-label",t("Draft","Drafti"));
+  box.value=t("Hello, my calendar lists “"+e.title+"” for "+full(e.start)+" ("+z()+"). ",
+    "Përshëndetje, në kalendar kam “"+e.title+"” më "+full(e.start)+" ("+z()+"). ")+
+    (state==="cancelled"?t("Does notice v"+n.revision+" mean the event is cancelled?","A është anuluar ngjarja sipas njoftimit v"+n.revision+"?"):
+    t("Notice v"+n.revision+" lists “"+n.title+"” at "+full(n.start)+" ("+z()+"). Could you confirm the correct schedule?",
+      "Në njoftimin v"+n.revision+" figuron “"+n.title+"” më "+full(n.start)+" ("+z()+"). A mund ta konfirmoni orarin e saktë?"));
+  body.append(box);
+  addButton(t("Save draft (.txt)","Ruaj tekstin (.txt)"),()=>download("ora-question.txt",box.value,"text/plain"));
+}
+function review(){
+  const {event:e,notice:n}=report, {cal,notice:item}=selected();
+  openDialog(t("Review your calendar copy","Shqyrto kopjen e kalendarit"));
+  info(n.title+" · "+place());
+  row(t("Current start","Fillimi i ruajtur"),full(e.start));
+  row(t("New start","Fillimi i ri"),full(n.start));row(t("New end","Mbarimi i ri"),full(n.end));
+  row(t("Event ID","ID e ngjarjes"),n.uid);
+  info(t("Only a new .ics file is created. It keeps the event ID. Importing it may replace the old event or add a duplicate, depending on your calendar app.","Krijohet vetëm një skedar i ri .ics me të njëjtën ID. Kur e importon, aplikacioni mund ta zëvendësojë ngjarjen ose ta shtojë dy herë."));
+  if(view==="example")info(t("This is a fictional event. Keep the file out of your real calendar.","Ngjarja është e sajuar. Mos e importo në kalendarin personal."));
+  const label=textNode("label"),consent=textNode("input");consent.type="checkbox";
+  label.append(consent,textNode("span",t("I checked the date, time and source.","Kontrollova datën, orën dhe burimin.")));body.append(label);
+  const error=info("","err");error.setAttribute("role","alert");
+  const save=addButton(t("Save a copy (.ics)","Ruaj një kopje (.ics)"),async()=>{
+    if(!consent.checked||save.disabled)return;
+    const mark=serial;save.disabled=true;
+    try{
+      if(view==="verified"){
+        const recent=await read("status.json");
+        if(recent.mode!=="verified"||!validLive()||Date.now()-Date.parse(recent.checkedAt)>90000)throw new Error();
+        check(cal,recent.notice,{zone:z(),previous:n});
+        if(recent.notice.revision!==n.revision)throw new Error();
+      }
+      if(mark!==serial||!dialog.open||!consent.checked||lastZone!==z())return;
+      const text=calendarCopy(cal,item,{approved:true,zone:z(),now:now(),previous:n});
+      download("ora-v"+n.revision+".ics",text,"text/calendar");
+      dialog.close();
+      notice(t("Copy requested. Your calendar is unchanged.","Kopja u kërkua. Kalendari mbetet i pandryshuar."));
+    }catch{
+      error.textContent=t("The source or time changed. Check again before saving.","Burimi ose ora ndryshoi. Kontrollo përsëri para se ta ruash.");
+    }
+  });
+  save.disabled=true;consent.onchange=()=>save.disabled=!consent.checked;
+  addButton(t("Ask the organizer","Pyet organizatorin"),draft,"soft");
+}
+function loadFiles(){
+  openDialog(t("Check two local files","Kontrollo dy skedarë lokalë"));
+  info(t("Choose one timed, non-recurring iCalendar event and an Ora JSON notice from the organizer. Only the selected files are read, in this tab.","Zgjidh një ngjarje të vetme në iCalendar, pa përsëritje, dhe një njoftim JSON sipas formatit Ora. Lexohen vetëm këta dy skedarë, në këtë skedë."));
+  const entry=(name,accept)=>{
+    const label=textNode("label",name,"loader"),choice=textNode("input");
+    choice.type="file";choice.accept=accept;label.append(choice);body.append(label);return choice;
+  };
+  const cal=entry(t("Calendar (.ics)","Kalendar (.ics)"),".ics,text/calendar"),json=entry(t("Notice (.json)","Njoftim (.json)"),".json,application/json");
+  const msg=info("","err");msg.setAttribute("role","alert");
+  const go=addButton(t("Check locally","Kontrollo në pajisje"),async()=>{
+    const [a]=cal.files,[b]=json.files;
+    if(!a||!b){msg.textContent=t("Choose both files.","Zgjidh të dy skedarët.");return;}
+    if(a.size>=65536||b.size>8192){msg.textContent=t("Use a calendar under 64 KB and a notice up to 8 KB.","Kalendari duhet të jetë nën 64 KB dhe njoftimi deri në 8 KB.");return;}
+    go.disabled=true;
+    const mark=serial;
+    try{
+      const [txt,raw]=await Promise.all([a.text(),b.text()]);
+      if(!dialog.open||mark!==serial)return;
+      const obj=JSON.parse(raw);
+      check(txt,obj,{zone:z()});
+      imported={cal:txt,notice:obj};view="files";dialog.close();render();
+    }catch(e){
+      msg.textContent=t(e instanceof SyntaxError?"Invalid JSON. Open the example notice to see the format.":e.message,
+        "Skedarët nuk mund të krahasohen. Kontrollo formatin, ID-në, kohën dhe zonën kohore.");
+      go.disabled=false;
+    }
+  });
+  const show=textNode("details");show.append(textNode("summary",t("See the JSON format","Shiko formatin JSON")),textNode("pre",JSON.stringify(demo.moved,null,2)));body.append(show);
+}
+function guide(){
+  openDialog(t("How Ora works","Si funksionon Ora"));
+  info(t("Try Rescheduled in Pristina, then switch to Los Angeles. A two-hour change only crosses midnight for some viewers.","Zgjidh «Ora ndryshoi» për Prishtinën dhe pastaj zgjidh Los Anxhelosin. Një shtyrje prej dy orësh kalon mesnatën vetëm për disa shikues."));
+  info(t("In this example the organizer publishes a small JSON notice. Ora matches its ID to one .ics event, checks the organizer’s UTC offset and compares both instants in your time zone.","Në shembull, organizatori publikon një njoftim JSON. Ora krahason ID-në me një ngjarje .ics, kontrollon zonën e organizatorit dhe të dy oraret në zonën tënde."));
+  info(t("In connected mode a Fly Sprite watches a protected feed through a Sprites Connector. The example buttons replay files on this device. Local files are never uploaded.","Në mënyrën e lidhur, një Fly Sprite ndjek njoftimet përmes Sprites Connector. Butonat e shembullit lexojnë të dhëna në këtë pajisje. Skedarët e tu mbeten këtu."));
+  info(t("Verify the organizer yourself. An ID match alone cannot confirm who wrote a file. Ora cannot edit your calendar, send mail or cancel an event.","Verifiko vetë organizatorin. ID-ja e njëjtë nuk provon autorësinë. Ora nuk mund të redaktojë kalendarin, të dërgojë email apo të anulojë ngjarje."));
+  addButton(t("Got it","Në rregull"),()=>dialog.close());
+}
+async function read(path){
+  if(sourceFiles)return sourceFiles[path];
+  const result=await fetch(path,{cache:"no-store",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(6000)});
+  if(!result.ok)throw new Error("File unavailable.");
+  return path.endsWith(".ics")?result.text():result.json();
+}
+async function refresh(){
+  const before=status;
+  try{status=await read("status.json");}catch{status={mode:"unverified"};}
+  if(view!=="files"){
+    const change=JSON.stringify(before.notice)!==JSON.stringify(status.notice)||before.mode!==status.mode||status.mode!=="example"&&!validLive();
+    if(change&&dialog.open)dialog.close();
+    view=status.mode==="example"?"example":"verified";render();
+  }
+  if(status.mode!=="example")setTimeout(refresh,30000);
+}
+async function main(){
+  landscape();language();
+  const [cal,original,moved,cancelled]=await Promise.all(["example.ics","original.json","moved.json","cancelled.json"].map(read));
+  demo={cal,original,moved,cancelled};
+  for(const code of ["en","sq"])$(code).onclick=()=>{sq=code==="sq";render();};
+  for(const b of all("[data-demo]"))b.onclick=()=>{if(view==="example"){variant=b.dataset.demo;render();}};
+  $("zone").onchange=render;
+  $("reset").onclick=()=>{imported=null;view=status.mode==="example"?"example":"verified";render();};
+  $("import").onclick=loadFiles;$("inspect").onclick=evidence;$("about").onclick=guide;
+  $("action").onclick=()=>{if(report?.mayExport)review();else if(report?.state==="same")evidence();else if(report)draft();};
+  $("closeDlg").onclick=()=>dialog.close();
+  dialog.addEventListener("close",()=>{if(!dialog.open){body.replaceChildren();serial++;}});
+  await refresh();
+  if(!sourceFiles)document.addEventListener("visibilitychange",()=>{
+    if(!document.hidden&&view==="verified"&&!validLive()){if(dialog.open)dialog.close();render();}
+  });
+}
+main().catch(()=>{
+  field("headline",t("Could not open Ora.","Ora nuk u hap."));
+  field("error",t("Use the offline demo or start the local server.","Hap versionin pa internet ose nis serverin lokal."));
+  $("error").hidden=false;
+});
+
+}
+</script>
+</body>
+</html>

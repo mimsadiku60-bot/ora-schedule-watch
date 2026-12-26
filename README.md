@@ -4,6 +4,10 @@
 
 Ora follows one organizer notice, checks it against one saved calendar item and points out the local consequences. It keeps the last accepted revision, suppresses repeated alerts, refuses older or contradictory notices and waits for a person before writing a calendar copy.
 
+**[Try the interactive example in English](https://mimsadiku60-bot.github.io/ora-schedule-watch/) · [Provoje në shqip](https://mimsadiku60-bot.github.io/ora-schedule-watch/?lang=sq)**
+
+The hosted page uses the bundled fictional records. It makes no requests to the organizer and uploads no files. The connected watcher runs separately on a Sprite.
+
 ## Try it in under a minute
 
 Use Node.js 20 or later. No install, payment, API key or calendar account is required for the examples.
